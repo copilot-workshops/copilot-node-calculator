@@ -147,6 +147,25 @@ describe('Arithmetic', function () {
         });
     });
 
+    describe('Power', function () {
+        it('raises a positive integer to a positive exponent', function (done) {
+            request.get('/arithmetic?operation=power&operand1=3&operand2=2')
+                .expect(200)
+                .end(function (err, res) {
+                    expect(res.body).to.eql({ result: 9 });
+                    done();
+                });
+        });
+        it('raises a negative integer to an even exponent', function (done) {
+            request.get('/arithmetic?operation=power&operand1=-3&operand2=2')
+                .expect(200)
+                .end(function (err, res) {
+                    expect(res.body).to.eql({ result: 9 });
+                    done();
+                });
+        });
+    });
+
     describe('Division', function () {
         it('divides a positive integer by an integer factor ', function (done) {
             request.get('/arithmetic?operation=divide&operand1=42&operand2=2')
